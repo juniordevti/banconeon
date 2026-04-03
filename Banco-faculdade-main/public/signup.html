@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Criar Conta - Neon Bank</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="login.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="container login-container">
+      <header>
+        <div class="logo"><span class="neon-text">NEON</span> BANK</div>
+      </header>
+
+      <main>
+        <form id="signup-form">
+          <p class="form-title">Crie sua conta digital</p>
+
+          <div class="input-group">
+            <label for="name">Nome Completo</label>
+            <input type="text" id="name" placeholder="Seu nome" required />
+          </div>
+
+          <div class="input-group">
+            <label for="cpf">CPF</label>
+            <input
+              type="text"
+              id="cpf"
+              placeholder="745.655.977-78"
+              pattern="\d{11}"
+              title="Digite o CPF com 11 números"
+              maxlength="11"
+              required
+            />
+          </div>
+
+          <div class="input-group">
+            <label for="phone">Telefone (DDD) </label>
+            <input
+              type="tel"
+              id="phone"
+              placeholder="(00) 00000-0000"
+              required
+            />
+          </div>
+
+          <div class="input-group">
+            <label for="password">Senha</label>
+            <input
+              type="password"
+              id="password"
+              placeholder="••••••••"
+              minlength="4"
+              required
+            />
+          </div>
+
+          <div class="input-group">
+            <label for="confirm-password">Confirmar Senha</label>
+            <input
+              type="password"
+              id="confirm-password"
+              placeholder="••••••••"
+              minlength="4"
+              required
+            />
+          </div>
+
+          <button type="submit" class="btn btn-primary">
+            Criar minha conta
+          </button>
+
+          <div class="form-footer">
+            <span>Já tem conta?</span>
+            <a href="login.html" class="link highlight focus-ring"
+              >Fazer login</a
+            >
+          </div>
+        </form>
+      </main>
+    </div>
+
+    <script src="validation.js"></script>
+    <script>
+      document
+        .getElementById("signup-form")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          const name = document.getElementById("name").value;
+          const password = document.getElementById("password").value;
+          const confirm = document.getElementById("confirm-password").value;
+          const cpf = document.getElementById("cpf").value;
+          const phone = document.getElementById("phone").value;
+
+          // 1. Validação de CPF Real
+          if (!isValidCPF(cpf)) {
+            alert("O CPF informado é inválido. Digite um CPF real.");
+            return;
+          }
+
+          // 2. Validação de Senha
+          if (password !== confirm) {
+            alert("As senhas não coincidem!");
+            return;
+          }
+
+          // 3. Enviar para o Banco Neon via Servidor
+          try {
+            const response = await fetch("/api/signup", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ name, cpf, phone, password }),
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+              alert(
+                "Sua conta Neon foi criada com sucesso! Faça seu primeiro acesso.",
+              );
+              window.location.href = "login.html";
+            } else {
+              alert("Erro ao criar conta no Neon: " + data.message);
+            }
+          } catch (err) {
+            alert("Falha técnica: Verifique se o seu servidor está rodando!");
+          }
+        });
+
+      // Máscara simples para CPF
+      document.getElementById("cpf").addEventListener("input", function (e) {
+        this.value = this.value.replace(/\D/g, "");
+      });
+    </script>
+  </body>
+</html>
