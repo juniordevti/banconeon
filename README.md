@@ -76,13 +76,13 @@ Banco-faculdade-main/
 ### 1. Clone o repositório
 
 ```bash
-git clone https://github.com/SEU-USUARIO/SEU-REPOSITORIO.git
+https://github.com/juniordevti/Academico-BancoNeon.git
 ```
 
 ### 2. Entre na pasta do projeto
 
 ```bash
-cd SEU-REPOSITORIO
+cd https://github.com/juniordevti/Academico-BancoNeon.git
 ```
 
 ### 3. Instale as dependências
